@@ -3,36 +3,16 @@ import { Link } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa";
 
 const Checkout = ({ cartItems = [] }) => {
-  const [formData, setFormData] = useState({
-    fullName: "",
-    phone: "",
-    email: "",
-    address: "",
-    city: "",
-    pincode: "",
-  });
+  const [previewed, setPreviewed] = useState(false);
 
   const total = cartItems.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
   );
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    alert(
-      "Order placed successfully! Payment integration can be added later."
-    );
-
-    console.log(formData);
-    console.log(cartItems);
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    if (cartItems.length) setPreviewed(true);
   };
 
   return (
@@ -53,73 +33,14 @@ const Checkout = ({ cartItems = [] }) => {
           {/* Form */}
           <div className="lg:col-span-2 bg-white rounded-3xl shadow-lg p-8">
             <h2 className="text-2xl font-bold text-[#7A1E1E] mb-6">
-              Delivery Information
+              Checkout Preview
             </h2>
 
             <form
               onSubmit={handleSubmit}
               className="space-y-5"
             >
-              <input
-                type="text"
-                name="fullName"
-                placeholder="Full Name"
-                required
-                value={formData.fullName}
-                onChange={handleChange}
-                className="w-full border rounded-xl px-4 py-3 outline-none focus:border-[#7A1E1E]"
-              />
-
-              <input
-                type="tel"
-                name="phone"
-                placeholder="Phone Number"
-                required
-                value={formData.phone}
-                onChange={handleChange}
-                className="w-full border rounded-xl px-4 py-3 outline-none focus:border-[#7A1E1E]"
-              />
-
-              <input
-                type="email"
-                name="email"
-                placeholder="Email Address"
-                value={formData.email}
-                onChange={handleChange}
-                className="w-full border rounded-xl px-4 py-3 outline-none focus:border-[#7A1E1E]"
-              />
-
-              <textarea
-                rows="4"
-                name="address"
-                placeholder="Delivery Address"
-                required
-                value={formData.address}
-                onChange={handleChange}
-                className="w-full border rounded-xl px-4 py-3 outline-none focus:border-[#7A1E1E]"
-              />
-
-              <div className="grid md:grid-cols-2 gap-5">
-                <input
-                  type="text"
-                  name="city"
-                  placeholder="City"
-                  required
-                  value={formData.city}
-                  onChange={handleChange}
-                  className="w-full border rounded-xl px-4 py-3 outline-none focus:border-[#7A1E1E]"
-                />
-
-                <input
-                  type="text"
-                  name="pincode"
-                  placeholder="Pincode"
-                  required
-                  value={formData.pincode}
-                  onChange={handleChange}
-                  className="w-full border rounded-xl px-4 py-3 outline-none focus:border-[#7A1E1E]"
-                />
-              </div>
+              <p>This is a portfolio demo. Delivery details are not required, and no payment or order will be processed.</p>
 
               {/* Payment Method */}
               <div>
@@ -149,10 +70,14 @@ const Checkout = ({ cartItems = [] }) => {
 
               <button
                 type="submit"
+                disabled={!cartItems.length}
                 className="w-full bg-[#7A1E1E] hover:bg-[#5d1515] text-white py-4 rounded-xl font-semibold transition"
               >
-                Place Order
+                Preview Order
               </button>
+              <p role="status">
+                {previewed ? 'Preview complete. No order was placed or payment made.' : !cartItems.length ? 'Add a sample product to your cart to try checkout.' : ''}
+              </p>
             </form>
           </div>
 

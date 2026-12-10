@@ -4,7 +4,6 @@ import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
-import WhatsappButton from "./components/WhatsappButton";
 import CartSidebar from "./components/CartSidebar";
 import WishlistSidebar from "./components/WishlistSidebar";
 
@@ -203,7 +202,7 @@ function App() {
 
       <Footer />
 
-      <WhatsappButton />
+      <p className="p-3 text-center text-sm bg-[#7A1E1E] text-white">Portfolio demo · No real orders, payments, or contact messages.</p>
     </>
   );
 }

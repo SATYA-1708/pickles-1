@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   FaPhoneAlt,
   FaEnvelope,
@@ -7,33 +6,6 @@ import {
 } from "react-icons/fa";
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    message: "",
-  });
-
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    alert("Thank you! We'll get back to you soon.");
-
-    setFormData({
-      name: "",
-      phone: "",
-      email: "",
-      message: "",
-    });
-  };
-
   return (
     <div className="min-h-screen pt-28 bg-[#FFF8F0]">
       <section className="px-5 md:px-10 py-16">
@@ -45,8 +17,7 @@ const Contact = () => {
             </h1>
 
             <p className="text-gray-600 max-w-2xl mx-auto">
-              Have questions about our homemade pickles? We'd love to
-              hear from you.
+              This page shows where contact details would appear in a real store. This demo does not accept messages.
             </p>
           </div>
 
@@ -69,7 +40,7 @@ const Contact = () => {
                       Phone
                     </h3>
                     <p className="text-gray-600">
-                      +91 98765 43210
+                      Not available in this demo
                     </p>
                   </div>
                 </div>
@@ -85,7 +56,7 @@ const Contact = () => {
                       WhatsApp
                     </h3>
                     <p className="text-gray-600">
-                      +91 98765 43210
+                      Not available in this demo
                     </p>
                   </div>
                 </div>
@@ -101,7 +72,7 @@ const Contact = () => {
                       Email
                     </h3>
                     <p className="text-gray-600">
-                      info@hyderabadpickles.com
+                      Not available in this demo
                     </p>
                   </div>
                 </div>
@@ -130,56 +101,7 @@ const Contact = () => {
                 Send a Message
               </h2>
 
-              <form
-                onSubmit={handleSubmit}
-                className="space-y-5"
-              >
-                <input
-                  type="text"
-                  name="name"
-                  placeholder="Your Name"
-                  required
-                  value={formData.name}
-                  onChange={handleChange}
-                  className="w-full border rounded-xl px-4 py-3 outline-none focus:border-[#7A1E1E]"
-                />
-
-                <input
-                  type="tel"
-                  name="phone"
-                  placeholder="Phone Number"
-                  required
-                  value={formData.phone}
-                  onChange={handleChange}
-                  className="w-full border rounded-xl px-4 py-3 outline-none focus:border-[#7A1E1E]"
-                />
-
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="Email Address"
-                  value={formData.email}
-                  onChange={handleChange}
-                  className="w-full border rounded-xl px-4 py-3 outline-none focus:border-[#7A1E1E]"
-                />
-
-                <textarea
-                  rows="5"
-                  name="message"
-                  placeholder="Your Message"
-                  required
-                  value={formData.message}
-                  onChange={handleChange}
-                  className="w-full border rounded-xl px-4 py-3 outline-none focus:border-[#7A1E1E]"
-                />
-
-                <button
-                  type="submit"
-                  className="w-full bg-[#7A1E1E] hover:bg-[#5d1515] text-white py-4 rounded-xl font-semibold transition"
-                >
-                  Send Message
-                </button>
-              </form>
+              <p>This is a portfolio preview. There is no contact form or live store behind this demo.</p>
             </div>
           </div>
         </div>

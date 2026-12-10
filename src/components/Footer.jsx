@@ -1,8 +1,5 @@
 import { Link } from "react-router-dom";
 import {
-  FaFacebookF,
-  FaInstagram,
-  FaWhatsapp,
   FaMapMarkerAlt,
   FaPhoneAlt,
   FaEnvelope,
@@ -33,28 +30,7 @@ const Footer = () => {
             </p>
 
             <div className="flex gap-4 mt-6">
-              <a
-                href="#"
-                className="w-11 h-11 rounded-full bg-[#1877F2] flex items-center justify-center hover:scale-110 transition"
-              >
-                <FaFacebookF />
-              </a>
-
-              <a
-                href="#"
-                className="w-11 h-11 rounded-full bg-gradient-to-r from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] flex items-center justify-center hover:scale-110 transition"
-              >
-                <FaInstagram />
-              </a>
-
-              <a
-                href="https://wa.me/919999999999"
-                target="_blank"
-                rel="noreferrer"
-                className="w-11 h-11 rounded-full bg-[#25D366] flex items-center justify-center hover:scale-110 transition"
-              >
-                <FaWhatsapp />
-              </a>
+              <Link to="/contact">Demo contact</Link>
             </div>
           </div>
 
@@ -103,12 +79,12 @@ const Footer = () => {
 
               <div className="flex items-center gap-3">
                 <FaPhoneAlt className="text-[#D4A017]" />
-                <span>+91 98765 43210</span>
+                <span>Demo only</span>
               </div>
 
               <div className="flex items-center gap-3">
                 <FaEnvelope className="text-[#D4A017]" />
-                <span>info@hyderabadpickles.com</span>
+                <span>No live inbox</span>
               </div>
 
             </div>
@@ -140,28 +116,7 @@ const Footer = () => {
             {/* Social Icons */}
             <div className="flex justify-center gap-4 mt-6">
 
-              <a
-                href="#"
-                className="w-10 h-10 rounded-full bg-[#1877F2] flex items-center justify-center"
-              >
-                <FaFacebookF />
-              </a>
-
-              <a
-                href="#"
-                className="w-10 h-10 rounded-full bg-gradient-to-r from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] flex items-center justify-center"
-              >
-                <FaInstagram />
-              </a>
-
-              <a
-                href="https://wa.me/919999999999"
-                target="_blank"
-                rel="noreferrer"
-                className="w-10 h-10 rounded-full bg-[#25D366] flex items-center justify-center"
-              >
-                <FaWhatsapp />
-              </a>
+              <Link to="/contact">Demo contact</Link>
 
             </div>
           </div>
@@ -172,14 +127,14 @@ const Footer = () => {
             <div className="flex items-center gap-3 mb-3">
               <FaPhoneAlt className="text-[#D4A017]" />
               <span className="text-sm text-gray-300">
-                +91 98765 43210
+                Demo only
               </span>
             </div>
 
             <div className="flex items-center gap-3 mb-3">
               <FaEnvelope className="text-[#D4A017]" />
               <span className="text-sm text-gray-300 break-all">
-                info@hyderabadpickles.com
+                No live inbox
               </span>
             </div>
 
